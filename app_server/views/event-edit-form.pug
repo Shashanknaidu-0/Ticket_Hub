@@ -1,0 +1,39 @@
+extends layout
+block content
+  h1 ✏️ Edit #{event.name}
+  form(method='post', action=`/event/${event._id}/edit`)
+    .mb-3
+      label.form-label(for='name') Event Name
+      input.form-control(type='text', name='name', value=event.name, required)
+    .mb-3
+      label.form-label(for='venue') Venue Name
+      input.form-control(type='text', name='venue', value=event.venue, required)
+    .mb-3
+      label.form-label(for='address') Address
+      input.form-control(type='text', name='address', value=event.address, required)
+    .mb-3
+      label.form-label(for='description') Description
+      textarea.form-control(name='description', rows='3')= event.description
+    .mb-3
+      label.form-label(for='price') Price ($)
+      input.form-control(type='number', name='price', step='0.01', min='0', value=event.price, required)
+    .mb-3
+      label.form-label(for='date') Date
+      input.form-control(type='date', name='date', value=new Date(event.date).toISOString().substring(0, 10), required)
+    .mb-3
+      label.form-label(for='time') Time
+      input.form-control(type='text', name='time', value=event.time)
+    .mb-3
+      label.form-label(for='genres') Genres (comma-separated)
+      input.form-control(type='text', name='genres', value=event.genres.join(', '))
+    
+    h4 Coordinates
+    .mb-3
+      label.form-label(for='lat') Latitude
+      input.form-control(type='number', name='lat', step='any', min='-90', max='90', value=event.coords[1], required)
+    .mb-3
+      label.form-label(for='lng') Longitude
+      input.form-control(type='number', name='lng', step='any', min='-180', max='180', value=event.coords[0], required)
+
+    button.btn.btn-primary(type='submit') Update Event
+    a.btn.btn-secondary.ms-2(href=`/event/${event._id}`) Cancel

@@ -1,0 +1,42 @@
+extends layout
+include _includes/sharedHTMLfunctions
+
+block content
+  .row
+    .col-xs-12.col-md-8
+      // Event Header
+      h1 #{event.name}
+      p Address: #{event.address}
+      p
+        strong Current Rating: 
+        +outputRating(4) // Placeholder rating
+      
+      h3 Event Description
+      p= event.description
+      
+      // Removed the crashing Schedule section
+      
+      h3 Event Details
+      p Venue: #{event.venue}
+      p Date: #{new Date(event.date).toDateString()} at #{event.time}
+      p Price: $#{event.price.toFixed(2)}
+      
+      h4 Genres
+      ul
+        each genre in event.genres
+          li= genre
+
+      h3 Attendee Bookings (Reviews)
+      if event.bookings && event.bookings.length
+        each booking in event.bookings
+          .card.mb-3
+            .card-body
+              h5 #{booking.customerName}
+              p.text-muted Tickets: #{booking.tickets} | #{new Date(booking.bookedOn).toDateString()}
+              p Notes: #{booking.notes}
+      else
+        p No bookings yet.
+
+      // Link to the Dynamic Booking Form
+      a.btn.btn-primary(href=`/event/${event._id}/booking/add`) Book Tickets Now
+      a.btn.btn-secondary.ms-2(href="/") ⬅ Back to Home

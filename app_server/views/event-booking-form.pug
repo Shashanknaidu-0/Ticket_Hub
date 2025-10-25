@@ -1,0 +1,37 @@
+extends layout
+
+block content
+  .row
+    .col-xs-12.col-md-6.offset-md-3
+      h2 Book Tickets for #{event.name}
+      // ... rest of the form code ...
+
+      
+      // Message display for dummy post requests
+      if message
+        .alert.alert-success= message
+      
+      // Form structure (POST to the defined route)
+      form(method="post", action="/event/booking/new") // Note: Simplified action route
+        .mb-3
+          label.form-label(for="name") Your Full Name
+          input.form-control(type="text", name="name", required)
+        
+        .mb-3
+          label.form-label(for="email") Email Address
+          input.form-control(type="email", name="email", placeholder="Enter email", required)
+          
+        .mb-3
+          label.form-label(for="tickets") Number of Tickets
+          select.form-control(name="tickets", required)
+            option(value="1") 1 Ticket
+            option(value="2") 2 Tickets
+            option(value="3") 3 Tickets
+            option(value="4") 4 Tickets
+            option(value="5") 5 Tickets
+            
+        .mb-3
+          label.form-label(for="notes") Special Notes (Optional)
+          textarea.form-control(name="notes", rows="3")
+          
+        button.btn.btn-success(type="submit") Confirm Booking

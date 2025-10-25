@@ -1,0 +1,44 @@
+extends layout
+block content
+  .row
+    .col-xs-12.col-md-8
+      h1 ➕ Add New Event
+      // Form POSTs to the correct Web route: /event/add
+      form(method='post', action='/event/add')
+        .mb-3
+          label.form-label(for='name') Event Name
+          input.form-control(type='text', name='name', required)
+        .mb-3
+          label.form-label(for='venue') Venue Name
+          input.form-control(type='text', name='venue', required)
+        .mb-3
+          label.form-label(for='address') Address
+          input.form-control(type='text', name='address', required)
+        .mb-3
+          label.form-label(for='description') Description
+          textarea.form-control(name='description', rows='3', required)
+        .mb-3
+          label.form-label(for='price') Price ($)
+          // Mongoose needs a number; HTML step='any' helps
+          input.form-control(type='number', name='price', step='0.01', min='0', required)
+        .mb-3
+          label.form-label(for='date') Date
+          // Mongoose requires a date object
+          input.form-control(type='date', name='date', required)
+        .mb-3
+          label.form-label(for='time') Time (e.g., 7:30 PM)
+          input.form-control(type='text', name='time')
+        .mb-3
+          label.form-label(for='genres') Genres (comma-separated: Music, Tech)
+          input.form-control(type='text', name='genres')
+        
+        // Coordinates (Required for GeoJSON model)
+        h4 Coordinates (Required)
+        .mb-3
+          label.form-label(for='lat') Latitude
+          input.form-control(type='number', name='lat', step='any', min='-90', max='90', required)
+        .mb-3
+          label.form-label(for='lng') Longitude
+          input.form-control(type='number', name='lng', step='any', min='-180', max='180', required)
+
+        button.btn.btn-primary(type='submit') Add Event
